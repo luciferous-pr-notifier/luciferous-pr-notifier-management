@@ -1,9 +1,12 @@
-import type { CloudflareConfig } from "cf/config";
+import { defineConfig } from "cf/config";
 
-export default {
+import * as entrypoint from "./worker/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
   worker: {
     name: "luciferous-pr-notifier-management",
     compatibilityDate: "2026-12-08",
+    entrypoint,
     workersDev: false,
     previewUrls: false,
     observability: {
@@ -17,4 +20,4 @@ export default {
       notFoundHandling: "single-page-application",
     },
   },
-} satisfies CloudflareConfig;
+});
