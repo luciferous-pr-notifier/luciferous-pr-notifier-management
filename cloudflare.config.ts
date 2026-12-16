@@ -18,6 +18,7 @@ export default defineConfig({
     },
     assets: {
       notFoundHandling: "single-page-application",
+      runWorkerFirst: ["/api/*"],
     },
   },
 });
